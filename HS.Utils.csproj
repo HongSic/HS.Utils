@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFrameworks>netstandard2.0;net20</TargetFrameworks>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <Title>HS.Utils</Title>
     <PackageProjectUrl>https://github.com/HongSic/HS.Utils.git</PackageProjectUrl>
@@ -28,8 +28,16 @@
     <Resource Include="Web\HttpKeyValue.cs.bak" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(TargetFramework)' == 'net20'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' != 'net20'">
     <PackageReference Include="System.Text.Json" Version="9.0.0" />
   </ItemGroup>
 

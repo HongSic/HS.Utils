@@ -1,7 +1,9 @@
 using System;
 using System.Net;
 using System.Text;
+#if !NET20
 using System.Threading.Tasks;
+#endif
 using HS.Utils.Text;
 using HS.Utils.IO.Stream;
 

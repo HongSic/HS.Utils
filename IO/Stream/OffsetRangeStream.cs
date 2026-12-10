@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+#if !NET20
 using System.Threading.Tasks;
+#endif
 
 namespace HS.Utils.IO.Stream
 {

@@ -43,11 +43,13 @@ namespace HS.Utils.IO.Stream
         }
         /*
 #if NETCORE || NETCOREAPP || NETSTANDARD || NET45
+#if !NET20
         public override ValueTask DisposeAsync()
         {
             if (!LeaveOpen) return BaseStream.DisposeAsync();
             else return new ValueTask();
         }
+#endif
 #endif
         */
     }

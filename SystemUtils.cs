@@ -13,7 +13,12 @@ namespace HS.Utils
 
             foreach (T value in Enum.GetValues(typeof(T)))
             {
+#if NET20
+                long bits = System.Convert.ToInt64(value);
+                if ((System.Convert.ToInt64(enumFlags) & bits) == bits) result.Add(value);
+#else
                 if (enumFlags.HasFlag(value)) result.Add(value);
+#endif
             }
             return result;
         }
@@ -29,7 +34,11 @@ namespace HS.Utils
                 if (executeModulePath == null)
                 {
                     // Fallback: AppContext.BaseDirectory + {ProcessName}.dll 추정
+#if NET20
+                    string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+#else
                     string baseDir = AppContext.BaseDirectory;
+#endif
                     string dllName = process.ProcessName + ".dll";
                     string guessDll = Path.Combine(baseDir, dllName);
 

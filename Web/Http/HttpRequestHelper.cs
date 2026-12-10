@@ -2,7 +2,10 @@ using HS.Utils.IO.Stream;
 using System;
 using System.IO;
 using System.Net;
+using System.Threading;
+#if !NET20
 using System.Threading.Tasks;
+#endif
 
 namespace HS.Utils.Web.Http
 {
@@ -146,7 +149,7 @@ namespace HS.Utils.Web.Http
         public static void SendRestfulAsync(this HttpWebRequest Request, OnHttpSuccessHandler OnSuccess, OnHttpFailHandler OnFail)
         {
             SendRestfulPack pack = new SendRestfulPack(OnSuccess, OnFail, Request);
-            new Thread(new ParameterizedThreadStart(_SendRestfulAsync)).Start();
+            new Thread(new ParameterizedThreadStart(_SendRestfulAsync)).Start(pack);
         }
 #endif
         private static void _SendRestfulAsync(object Pack)
@@ -199,7 +202,9 @@ namespace HS.Utils.Web.Http
             request.ContentLength = Request.ContentLength;
             request.UserAgent = Request.UserAgent;
             request.AutomaticDecompression = Request.AutomaticDecompression;
+#if !NET20
             request.Date = Request.Date;
+#endif
             request.Timeout = Request.Timeout;
             request.Proxy = Request.Proxy;
             request.Headers = Request.Headers;

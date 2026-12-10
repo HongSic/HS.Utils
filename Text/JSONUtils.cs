@@ -4,11 +4,15 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+#if !NET20
 using System.Numerics;
+#endif
 using System.Runtime;
 using System.Text;
+#if !NET20
 using System.Text.Json;
 using System.Threading.Tasks;
+#endif
 
 namespace HS.Utils.Text
 {
@@ -101,8 +105,10 @@ namespace HS.Utils.Text
                     Data.GetType() == typeof(ulong) |
                     Data.GetType() == typeof(float) |
                     Data.GetType() == typeof(double) |
-                    Data.GetType() == typeof(decimal) |
-                    Data.GetType() == typeof(BigInteger)) return Data.ToString();
+#if !NET20
+                    Data.GetType() == typeof(BigInteger) |
+#endif
+                    Data.GetType() == typeof(decimal)) return Data.ToString();
             else if (Data.GetType() == typeof(DateTime))
             {
                 DateTime dt = (DateTime)Data;
@@ -164,10 +170,12 @@ namespace HS.Utils.Text
             NullValueHandling = NullValueHandling.Include,
             Formatting = Formatting.Indented,
         };
+#if !NET20
         public static JsonSerializerOptions DefaultJsonSerializerOption = new JsonSerializerOptions()
         {
             WriteIndented = true,
         };
+#endif
 
         public class SerializeJSON
         {
@@ -182,7 +190,9 @@ namespace HS.Utils.Text
             public override void Close() { if (LOCK_DISPOSE) base.Close(); }
         }
 
+#if !NET20
         public static string ToSerializeJSON_MS(this object Instance, JsonSerializerOptions JSONOption = null) { return System.Text.Json.JsonSerializer.Serialize(Instance, JSONOption ?? DefaultJsonSerializerOption); }
+#endif
         public static string ToSerializeJSON_NS(this object Instance, JsonSerializerSettings JSONSetting = null)
         {
             using (var ms = new StreamReaderTemp())
@@ -194,7 +204,9 @@ namespace HS.Utils.Text
             }
         }
 
+#if !NET20
         public static string ToSerializeJSON_MS(this IEnumerable<SerializeJSON> Instance, JsonSerializerOptions JSONOption = null) { return System.Text.Json.JsonSerializer.Serialize(Instance, JSONOption ?? DefaultJsonSerializerOption); }
+#endif
         public static string ToSerializeJSON_NS(this IEnumerable<SerializeJSON> Instance, JsonSerializerSettings JSONSetting = null)
         {
             using (var ms = new StreamReaderTemp())
@@ -205,6 +217,7 @@ namespace HS.Utils.Text
             }
         }
 
+#if !NET20
         public static System.IO.Stream ToSerializeJSONStream_MS(this object Instance, System.IO.Stream OutputStream, JsonSerializerOptions JSONOption = null)
         {
             using (Utf8JsonWriter sw = new Utf8JsonWriter(OutputStream))
@@ -213,6 +226,7 @@ namespace HS.Utils.Text
             }
             return OutputStream;
         }
+#endif
         public static System.IO.Stream ToSerializeJSONStream_NS(this object Instance, System.IO.Stream OutputStream, JsonSerializerSettings JSONSetting = null) { return Instance.ToSerializeJSONStream_NS(OutputStream, Encoding.UTF8, JSONSetting); }
         public static System.IO.Stream ToSerializeJSONStream_NS(this object Instance, System.IO.Stream OutputStream, Encoding Encoding, JsonSerializerSettings JSONSetting = null)
         {
@@ -225,6 +239,7 @@ namespace HS.Utils.Text
             return OutputStream;
         }
 
+#if !NET20
         public static System.IO.Stream ToSerializeJSONStream_MS(this IEnumerable<SerializeJSON> Instance, System.IO.Stream OutputStream, JsonSerializerOptions JSONOption = null)
         {
             using (Utf8JsonWriter sw = new Utf8JsonWriter(OutputStream))
@@ -233,6 +248,7 @@ namespace HS.Utils.Text
             }
             return OutputStream;
         }
+#endif
         public static System.IO.Stream ToSerializeJSONStream_NS(this IEnumerable<SerializeJSON> Instance, System.IO.Stream OutputStream, JsonSerializerSettings JSONSetting = null) { return Instance.ToSerializeJSONStream_NS(OutputStream, Encoding.UTF8, JSONSetting); }
         public static System.IO.Stream ToSerializeJSONStream_NS(this IEnumerable<SerializeJSON> Instance, System.IO.Stream OutputStream, Encoding Encoding, JsonSerializerSettings JSONSetting = null)
         {
@@ -258,33 +274,41 @@ namespace HS.Utils.Text
         /// </summary>
         /// <param name="JSONString">JSON 문자열</param>
         /// <returns></returns>
+#if !NET20
         public static T DeserializeJSON_MS<T>(this string JSONString, JsonSerializerOptions JSONOption = null) { return (T)DeserializeJSON_MS(JSONString, typeof(T), JSONOption);  }
+#endif
         /// <summary>
         /// JSON 문자열으로부터 불러오기 [Microsoft.Test.Json]
         /// </summary>
         /// <param name="JSONString">JSON 문자열</param>
         /// <param name="Type">변환할 형식</param>
         /// <returns></returns>
+#if !NET20
         public static object DeserializeJSON_MS(this string JSONString, Type Type, JsonSerializerOptions JSONOption = null)
         {
             return System.Text.Json.JsonSerializer.Deserialize(JSONString, Type, JSONOption ?? DefaultJsonSerializerOption);
         }
+#endif
         /// <summary>
         /// JSON 문자열 스트림으로부터 설정 불러오기 (자동으로 스트림이 닫힙니다) [Microsoft.Test.Json]
         /// </summary>
         /// <param name="JSONStream">JSON 스트림</param>
         /// <returns></returns>
+#if !NET20
         public static T DeserializeJSON_MS<T>(this System.IO.Stream JSONStream, JsonSerializerOptions JSONOption = null) { return (T)DeserializeJSON_MS(JSONStream, typeof(T), JSONOption); }
+#endif
         /// <summary>
         /// JSON 문자열 스트림으로부터 설정 불러오기 (자동으로 스트림이 닫힙니다) [Microsoft.Test.Json]
         /// </summary>
         /// <param name="JSONStream">JSON 스트림</param>
         /// <param name="Type">변환할 형식</param>
         /// <returns></returns>
+#if !NET20
         public static object DeserializeJSON_MS(this System.IO.Stream JSONStream, Type Type, JsonSerializerOptions JSONOption = null)
         {
             return System.Text.Json.JsonSerializer.Deserialize(JSONStream, Type, JSONOption ?? DefaultJsonSerializerOption);
         }
+#endif
 
         /// <summary>
         /// JSON 문자열으로부터 불러오기 [Newtonsoft.Json]
@@ -355,7 +379,7 @@ namespace HS.Utils.Text
 
             var dic = new Dictionary<string, object>(properties.Length);
             for (int i = 0; i < properties.Length; i++)
-                dic.Add(properties[i].Name, properties[i].GetValue(Instance));
+                dic.Add(properties[i].Name, properties[i].GetValue(Instance, null));
 
             return dic;
         }

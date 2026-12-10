@@ -1,3 +1,4 @@
+#if !NET20
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -44,3 +45,4 @@ namespace HS.Utils.ETC
         }
     }
 }
+#endif

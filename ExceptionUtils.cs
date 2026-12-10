@@ -38,7 +38,7 @@ namespace HS.Utils
                 var inner = ex.InnerException;
                 while (inner != null)
                 {
-                    if (!string.IsNullOrWhiteSpace(inner.Message))
+                    if (!HS.Utils.Text.StringUtils.IsNullOrWhiteSpace(inner.Message))
                     {
                         sbMsg.Append(" -> ").Append(inner.Message);
                     }
@@ -130,7 +130,7 @@ namespace HS.Utils
             if (e.InnerException == null) return line;
 
             var child = BuildTree(e.InnerException, depth + 1);
-            return string.IsNullOrWhiteSpace(child) ? line : $"{line}{Environment.NewLine}{child}";
+            return HS.Utils.Text.StringUtils.IsNullOrWhiteSpace(child) ? line : $"{line}{Environment.NewLine}{child}";
         }
         
         private static string FormatRecursive(Exception e)
@@ -139,7 +139,7 @@ namespace HS.Utils
             if (e?.InnerException == null) return current;
 
             var inner = FormatRecursive(e.InnerException);
-            if (string.IsNullOrWhiteSpace(inner)) return current;
+            if (HS.Utils.Text.StringUtils.IsNullOrWhiteSpace(inner)) return current;
 
             return $"{current} -> {inner}";
         }
@@ -168,7 +168,7 @@ namespace HS.Utils
 
                 // fileName이 비어있거나 line/column이 0인 경우도 있을 수 있으므로,
                 // 최소한 msg는 항상 반환하도록 처리
-                if (string.IsNullOrWhiteSpace(fileName) || (lineNo == 0 && column == 0))
+                if (HS.Utils.Text.StringUtils.IsNullOrWhiteSpace(fileName) || (lineNo == 0 && column == 0))
                     return msg;
 
                 if (!string.IsNullOrEmpty(methodName))

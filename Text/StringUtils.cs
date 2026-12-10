@@ -446,7 +446,7 @@ namespace HS.Utils.Text
         /// <returns>국제 전화번호 형식이면 true</returns>
         public static bool CheckPhoneNumberGlobalFormat(this string Phone)
         {
-            if (string.IsNullOrWhiteSpace(Phone)) return false;
+            if (IsNullOrWhiteSpace(Phone)) return false;
 
             // 공백 제거
             var normalized = Regex.Replace(Phone, @"[\s\-]", "");
@@ -473,7 +473,7 @@ namespace HS.Utils.Text
         /// </summary>
         public static bool CheckPhoneNumberLegacyHyphen3_3or4_4(this string Phone)
         {
-            if (string.IsNullOrWhiteSpace(Phone)) return false;
+            if (IsNullOrWhiteSpace(Phone)) return false;
             return Regex.IsMatch(Phone, @"^\d{3}-\d{3,4}-\d{4}$");
         }
 
@@ -484,7 +484,7 @@ namespace HS.Utils.Text
         /// </summary>
         public static bool CheckPhoneNumberKoreaDomesticHyphenFormat(this string Phone)
         {
-            if (string.IsNullOrWhiteSpace(Phone)) return false;
+            if (IsNullOrWhiteSpace(Phone)) return false;
 
             // 02(서울) 또는 0xx(그 외 지역/휴대폰) + 하이픈 + 3~4자리 + 하이픈 + 4자리
             // 예: 02-123-4567, 02-1234-5678, 031-123-4567, 010-1234-5678
@@ -497,7 +497,7 @@ namespace HS.Utils.Text
         /// </summary>
         public static bool CheckPhoneNumberKoreaMobileHyphenFormat(this string Phone)
         {
-            if (string.IsNullOrWhiteSpace(Phone)) return false;
+            if (IsNullOrWhiteSpace(Phone)) return false;
             return Regex.IsMatch(Phone, @"^01[016789]-\d{3,4}-\d{4}$");
         }
         #endregion
@@ -550,7 +550,7 @@ namespace HS.Utils.Text
         /// <returns></returns>
         public static string NormalizeGlobalPhoneNumberKorea(this string Phone)
         {
-            if (string.IsNullOrWhiteSpace(Phone)) return null;
+            if (IsNullOrWhiteSpace(Phone)) return null;
 
             // 공백/하이픈 제거 (표시용 포맷으로 재구성할 것이므로 일단 숫자만 남기기)
             var raw = Regex.Replace(Phone, @"[\s\-]", "").Trim();

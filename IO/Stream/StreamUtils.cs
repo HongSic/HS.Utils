@@ -3,7 +3,9 @@ using System.IO;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
+#if !NET20
 using System.Threading.Tasks;
+#endif
 
 namespace HS.Utils.IO.Stream
 {
@@ -41,6 +43,7 @@ namespace HS.Utils.IO.Stream
         }
 
 #if NETCORE || NETCOREAPP || NETSTANDARD || NET45
+#if !NET20
         public static async Task<System.IO.Stream> CopyStreamAsync(this System.IO.Stream Source, System.IO.Stream Destination, int Buffer = 512, bool ThrowException = true)
         {
             if (Source == null) { if (ThrowException) throw new ArgumentNullException("Source"); else return null; }
@@ -68,6 +71,7 @@ namespace HS.Utils.IO.Stream
             }
             catch { if (ThrowException) throw; else return null; }
         }
+#endif
 #endif
 
         public static void WriteStreamToFile(string Path, System.IO.Stream Stream, bool IsAppend = false)
@@ -206,7 +210,7 @@ namespace HS.Utils.IO.Stream
             return System.Convert.ToBase64String(bytes);
         }
 
-#if !NET20 || !NET35 || !NET40
+#if !NET20 && !NET35 && !NET40
         public static Task<string> ToBase64Async(this System.IO.Stream Stream, bool RFC2047 = true) => Stream.ToBase64Async(RFC2047, new System.Threading.CancellationToken());
         public static Task<string> ToBase64Async(this System.IO.Stream Stream, bool RFC2047, System.Threading.CancellationToken cancellationToken)
         {
